@@ -1,0 +1,14 @@
+{
+  "sourceDeck": "core-2k-6k",
+  "defaultJlptLevel": "N5",
+  "fieldIndex": {
+    "word": 1,
+    "reading": 3,
+    "meaningEn": 4,
+    "wordAudio": 5,
+    "exampleJp": 6,
+    "exampleEn": 8,
+    "exampleAudio": 9,
+    "image": 10
+  }
+}
