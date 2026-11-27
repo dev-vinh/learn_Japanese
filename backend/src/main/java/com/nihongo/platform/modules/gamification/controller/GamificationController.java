@@ -41,4 +41,10 @@ public class GamificationController {
         Long userId = (Long) authentication.getPrincipal();
         return ApiResponse.ok(gamificationService.getCurrentLeague(userId));
     }
+
+    @GetMapping("/leagues/leaderboard")
+    public ApiResponse<CurrentLeagueResponse> getPublicLeaderboard(Authentication authentication) {
+        Long userId = authentication != null && authentication.getPrincipal() instanceof Long id ? id : null;
+        return ApiResponse.ok(gamificationService.getPublicLeaderboard(userId));
+    }
 }

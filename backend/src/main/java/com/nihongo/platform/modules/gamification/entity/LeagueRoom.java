@@ -30,7 +30,7 @@ public class LeagueRoom {
     private Long id;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "ENUM('BRONZE','SILVER','GOLD','SAPPHIRE','RUBY','EMERALD','AMETHYST','PEARL','OBSIDIAN','DIAMOND')")
     @Builder.Default
     private Tier tier = Tier.BRONZE;
 

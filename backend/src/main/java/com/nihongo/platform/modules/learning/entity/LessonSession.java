@@ -28,7 +28,7 @@ import lombok.Setter;
 public class LessonSession {
 
     @Id
-    @Column(length = 36)
+    @Column(columnDefinition = "CHAR(36)")
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -40,7 +40,7 @@ public class LessonSession {
     private Lesson lesson;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "ENUM('IN_PROGRESS','COMPLETED','FAILED','ABANDONED')")
     @Builder.Default
     private Status status = Status.IN_PROGRESS;
 

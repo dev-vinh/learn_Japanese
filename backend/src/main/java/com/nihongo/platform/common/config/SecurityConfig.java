@@ -38,8 +38,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/jlpt-levels/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/lessons/*/exercises").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/characters/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/shop/items").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/leagues/leaderboard").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

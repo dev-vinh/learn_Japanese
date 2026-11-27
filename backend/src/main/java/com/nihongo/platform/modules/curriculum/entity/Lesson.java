@@ -37,7 +37,7 @@ public class Lesson {
     private String title;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "lesson_type", nullable = false)
+    @Column(name = "lesson_type", nullable = false, columnDefinition = "ENUM('STANDARD','STORY','REVIEW','CHECKPOINT')")
     private LessonType lessonType;
 
     @Column(name = "xp_reward", nullable = false)

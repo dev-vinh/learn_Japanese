@@ -27,7 +27,7 @@ public class Vocabulary {
     @Column(name = "source_deck", nullable = false, length = 100)
     private String sourceDeck;
 
-    @Column(name = "jlpt_level", nullable = false, length = 4)
+    @Column(name = "jlpt_level", nullable = false, columnDefinition = "ENUM('N5','N4','N3','N2','N1')")
     private String jlptLevel;
 
     @Column(nullable = false, length = 100)

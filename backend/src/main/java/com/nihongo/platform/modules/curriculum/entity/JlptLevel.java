@@ -21,7 +21,7 @@ public class JlptLevel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 4)
+    @Column(nullable = false, unique = true, columnDefinition = "ENUM('N5','N4','N3','N2','N1')")
     private String code;
 
     @Column(nullable = false, length = 100)

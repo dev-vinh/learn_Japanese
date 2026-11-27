@@ -38,7 +38,7 @@ public class Exercise {
     private int exerciseOrder;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "exercise_type", nullable = false)
+    @Column(name = "exercise_type", nullable = false, columnDefinition = "ENUM('WORD_BANK','MATCH_PAIRS','LISTENING','FILL_BLANK','MULTIPLE_CHOICE','SPEAKING')")
     private ExerciseType exerciseType;
 
     @Column(nullable = false, length = 500)

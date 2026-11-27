@@ -43,7 +43,7 @@ public class UserLessonProgress {
     private Lesson lesson;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "ENUM('LOCKED','ACTIVE','COMPLETED','LEGENDARY')")
     @Builder.Default
     private NodeStatus status = NodeStatus.ACTIVE;
 

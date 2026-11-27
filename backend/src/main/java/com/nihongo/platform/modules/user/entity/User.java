@@ -51,7 +51,7 @@ public class User {
     private String avatarUrl;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "ENUM('USER','ADMIN')")
     @Builder.Default
     private Role role = Role.USER;
 
@@ -59,7 +59,7 @@ public class User {
     @Builder.Default
     private String timezone = "Asia/Ho_Chi_Minh";
 
-    @Column(name = "current_jlpt_level", nullable = false, length = 4)
+    @Column(name = "current_jlpt_level", nullable = false, columnDefinition = "ENUM('N5','N4','N3','N2','N1')")
     @Builder.Default
     private String currentJlptLevel = "N5";
 

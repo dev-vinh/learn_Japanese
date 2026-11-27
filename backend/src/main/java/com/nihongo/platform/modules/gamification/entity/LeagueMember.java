@@ -48,6 +48,7 @@ public class LeagueMember {
     private Integer finalRank;
 
     @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "ENUM('PROMOTED','STAYED','DEMOTED')")
     private Outcome outcome;
 
     @Column(name = "joined_at", nullable = false, updatable = false)

@@ -61,7 +61,7 @@ public class CurriculumService {
                 NodeStatus status;
                 if (progress != null) {
                     status = progress.getStatus();
-                } else if (!foundFirstActive) {
+                } else if (unit.getUnitNumber() == 1 || !foundFirstActive) {
                     status = NodeStatus.ACTIVE;
                     foundFirstActive = true;
                 } else {

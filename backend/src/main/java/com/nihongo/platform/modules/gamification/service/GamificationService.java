@@ -135,6 +135,29 @@ public class GamificationService {
                 standings);
     }
 
+    @Transactional(readOnly = true)
+    public CurrentLeagueResponse getPublicLeaderboard(Long currentUserId) {
+        LocalDate weekStart = LocalDate.now(ZoneOffset.UTC)
+                .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        List<User> topUsers = userRepository.findTop30ByOrderByWeeklyXpDesc();
+        int total = topUsers.size();
+        List<LeagueStandingDto> standings = new ArrayList<>();
+        for (int i = 0; i < total; i++) {
+            User u = topUsers.get(i);
+            int rank = i + 1;
+            String zone = rank <= PROMOTION_CUTOFF ? "PROMOTION" : "SAFE";
+            standings.add(new LeagueStandingDto(
+                    rank,
+                    u.getId(),
+                    u.getUsername(),
+                    u.getDisplayName(),
+                    u.getWeeklyXp(),
+                    currentUserId != null && u.getId().equals(currentUserId),
+                    zone));
+        }
+        return new CurrentLeagueResponse(0L, LeagueRoom.Tier.BRONZE.name(), weekStart, standings);
+    }
+
     private LeagueMember assignToRoom(User user) {
         LocalDate weekStart = LocalDate.now(ZoneOffset.UTC)
                 .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
